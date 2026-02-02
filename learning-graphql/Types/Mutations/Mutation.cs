@@ -1,4 +1,5 @@
-using learning_graphql.Types.Queries;
+using HotChocolate.Subscriptions;
+using learning_graphql.Types.Subscriptions;
 
 namespace learning_graphql.Types.Mutations
 {
@@ -9,7 +10,7 @@ namespace learning_graphql.Types.Mutations
         {
             _courses = new List<CourseResult>();
         }
-        public CourseResult CreateCourse(CourseInputType courseInput)
+        public async Task<CourseResult> CreateCourse(CourseInputType courseInput, [Service] ITopicEventSender topicEventSender)
         {
             CourseResult courseType = new CourseResult()
             {
@@ -20,6 +21,7 @@ namespace learning_graphql.Types.Mutations
             };
 
             _courses.Add(courseType);
+            await topicEventSender.SendAsync(nameof(Subscription.CourseCreated), courseType);
 
             return courseType;
         }
