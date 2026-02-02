@@ -6,5 +6,7 @@ namespace learning_graphql.Types.Subscriptions
     {
         [Subscribe]
         public CourseResult CourseCreated([EventMessage] CourseResult course) => course;
+        [Subscribe]
+        public CourseResult CourseUpdated([EventMessage] CourseResult courseUpdated) => courseUpdated;
     }
 }

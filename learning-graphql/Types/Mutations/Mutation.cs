@@ -26,7 +26,7 @@ namespace learning_graphql.Types.Mutations
             return courseType;
         }
 
-        public CourseResult UpdateCourse(Guid courseId, CourseInputType courseInput)
+        public async Task<CourseResult> UpdateCourse(Guid courseId, CourseInputType courseInput, [Service] ITopicEventSender topicEventSender)
         {
             CourseResult course = _courses.FirstOrDefault(c => c.Id == courseId);
 
@@ -38,6 +38,8 @@ namespace learning_graphql.Types.Mutations
             course.Name = courseInput.Name;
             course.Subject = courseInput.Subject;
             course.InstructorId = courseInput.InstructorId;
+
+            await topicEventSender.SendAsync(nameof(Subscription.CourseUpdated), course);
 
             return course;
         }

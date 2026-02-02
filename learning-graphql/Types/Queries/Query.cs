@@ -1,7 +1,6 @@
 using Bogus;
 namespace learning_graphql.Types.Queries;
 
-[QueryType]
 public class Query
 {
     private readonly Faker<InstructorType> _instructorFaker;
